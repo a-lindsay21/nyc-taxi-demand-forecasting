@@ -69,13 +69,13 @@ taxi-demand-forecasting/ app/ \# Streamlit demo data/ \# raw/ and processed/ (ig
 
 ### 1) Setup
 
-\`\`\`bash python3 -m venv .venv source .venv/bin/activate pip install -r requirements.txt
+bash python3 -m venv .venv source .venv/bin/activate pip install -r requirements.txt
 
 ### 2) Build Dataset
 
 (monthly parquet -\> hourly demand) python src/taxi_demand/build_dataset.py
 
-### 3) Train + evaluate python 
+### 3) Train + evaluate python
 
 src/taxi_demand/train.py
 
@@ -85,13 +85,19 @@ models/random_forest_model.joblib
 
 reports/metrics.json
 
-### 4) Launch Streamlit 
+### 4) Launch Streamlit
 
 demo streamlit run app/streamlit_app.py Notes on the Streamlit demo The demo predicts next-hour pickups for a selected zone using the engineered feature schema. In a production deployment, lag features would be computed automatically from live streaming or hourly batch data.
 
+### Run with Docker
+
+bash docker build -t taxi-demand-app -f docker/Dockerfile .
+
+docker run -p 8502:8501 taxi-demand-app
+
 ------------------------------------------------------------------------
 
-## Future improvements 
+## Future improvements
 
 -   Add external signals (weather, holidays, major events)
 
