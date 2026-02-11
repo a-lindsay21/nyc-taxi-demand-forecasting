@@ -110,3 +110,8 @@ docker run -p 8502:8501 taxi-demand-app
 -   Extend to multi-month training + robust backtesting
 
 ::contentReference[oaicite:0]{index="0"}
+
+## Demo
+
+![Streamlit App Screenshot](reports/figures/demo_screenshot.png)
+
