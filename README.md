@@ -97,21 +97,35 @@ docker run -p 8502:8501 taxi-demand-app
 
 ------------------------------------------------------------------------
 
-## Future improvements
+## Future Improvements
 
--   Add external signals (weather, holidays, major events)
-
--   Hyperparameter tuning (RandomizedSearchCV)
-
--   Try gradient boosting (XGBoost/LightGBM) for improved accuracy + faster SHAP
-
--   Dockerize for one-command reproducibility
-
--   Extend to multi-month training + robust backtesting
-
+- Hyperparameter tuning via RandomizedSearchCV
+- Gradient Boosting / XGBoost comparison
+- Multi-step forecasting
+- SHAP feature importance analysis
+- Deployment to cloud (Render / AWS / GCP)
 ::contentReference[oaicite:0]{index="0"}
 
 ## Demo
 
 ![Streamlit App Screenshot](reports/figures/demo_screenshot.png)
+
+## Model Performance
+
+| Model | MAE | RMSE |
+|-------|------|------|
+| Ridge (Baseline) | 5.82 | 18.39 |
+| Random Forest | 3.78 | 13.24 |
+
+Random Forest significantly improved forecasting accuracy over the linear baseline, largely driven by strong temporal features (lag_24 and lag_1).
+
+## Technical Highlights
+
+- TimeSeriesSplit cross-validation (no data leakage)
+- Lag features (1-hour and 24-hour)
+- Rolling 24-hour mean
+- One-hot encoding for location
+- Pipeline-based preprocessing
+- Dockerized deployment
+- Streamlit inference interface
 
